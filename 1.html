@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión - Cuentas de Google</title>
+    <style>
+        /* Reset y estilos base */
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f4f9;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Contenedor principal de la tarjeta */
+        .login-card {
+            background-color: #ffffff;
+            border-radius: 28px;
+            padding: 48px 40px 36px;
+            width: 100%;
+            max-width: 400px;
+            box-sizing: border-box;
+        }
+
+        /* Centrado de logo y textos principales */
+        .header-section {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .google-logo {
+            width: 74px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 400;
+            color: #1f1f1f;
+            margin: 0 0 8px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #1f1f1f;
+            margin: 0;
+            font-weight: 400;
+        }
+
+        /* Estilos del formulario e input */
+        .input-group {
+            margin-bottom: 8px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 16px;
+            font-size: 16px;
+            border: 1px solid #747775;
+            border-radius: 4px;
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .input-field:focus {
+            border: 2px solid #0b57d0;
+            padding: 15px;
+        }
+
+        .forgot-link {
+            display: inline-block;
+            color: #0b57d0;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 40px;
+            border-radius: 4px;
+        }
+
+        /* Texto de información adicional */
+        .guest-info {
+            font-size: 14px;
+            color: #444746;
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+
+        .guest-info a {
+            color: #0b57d0;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Botones inferiores */
+        .actions-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-create {
+            color: #0b57d0;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            padding: 10px 8px;
+            border-radius: 20px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-create:hover {
+            background-color: #f1f3f4;
+        }
+
+        .btn-next {
+            background-color: #0b57d0;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-next:hover {
+            background-color: #0842a0;
+        }
+
+        /* Pie de página (Footer) */
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 400px;
+            margin-top: 24px;
+            padding: 0 16px;
+            box-sizing: border-box;
+        }
+
+        .footer select {
+            background: transparent;
+            border: none;
+            color: #444746;
+            font-size: 12px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .footer-links a {
+            color: #444746;
+            text-decoration: none;
+            font-size: 12px;
+            margin-left: 16px;
+        }
+        
+        .footer-links a:hover {
+            background-color: #f1f3f4;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="login-card">
+        <div class="header-section">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google" class="google-logo">
+            <h1>Inicia sesión</h1>
+            <p class="subtitle">Ir a Gmail</p>
+        </div>
+
+        <form action="procesar_login.php" method="POST">
+            <div class="input-group">
+                <input type="email" name="correo" class="input-field" placeholder="Correo electrónico o teléfono" required autocomplete="username">
+            </div>
+            
+            <a href="#" class="forgot-link">¿Olvidaste el correo electrónico?</a>
+
+            <div class="guest-info">
+                ¿No es tu ordenador? Usa el modo de invitado para iniciar sesión de forma privada. 
+                <a href="#">Más información sobre cómo usar el modo de invitado</a>
+            </div>
+
+            <div class="actions-group">
+                <a href="#" class="btn-create">Crear cuenta</a>
+                <button type="submit" class="btn-next">Siguiente</button>
+            </div>
+        </form>
+    </main>
+
+    <footer class="footer">
+        <select aria-label="Seleccionar idioma">
+            <option value="es">Español (España)</option>
+            <option value="es-419">Español (Latinoamérica)</option>
+            <option value="en">English (United States)</option>
+        </select>
+        <div class="footer-links">
+            <a href="#">Ayuda</a>
+            <a href="#">Privacidad</a>
+            <a href="#">Términos</a>
+        </div>
+    </footer>
+
+</body>
+</html>

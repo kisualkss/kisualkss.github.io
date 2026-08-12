@@ -1,0 +1,27 @@
+<?php
+// Verificamos si los datos fueron enviados mediante el método POST
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    
+    // Recogemos el valor del input usando el 'name' ("correo")
+    $correo_recibido = $_POST['correo'];
+
+    // Verificamos que no esté vacío
+    if (!empty($correo_recibido)) {
+        
+        // --- OPCIONAL: Aquí puedes guardar el correo en un archivo ---
+        // Descomenta la siguiente línea si quieres que se guarde un registro:
+        // file_put_contents('correos.txt', $correo_recibido . PHP_EOL, FILE_APPEND);
+        
+        // --- REDIRECCIÓN ---
+        // Mandamos al usuario a la página de Six Flags
+        header("Location: https://www.sixflags.com");
+        exit(); // Detiene la ejecución para asegurar la redirección inmediata
+        
+    } else {
+        echo "Por favor, ingresa un correo válido.";
+    }
+} else {
+    // Si alguien intenta entrar directamente desde la URL
+    echo "Acceso no autorizado.";
+}
+?>
